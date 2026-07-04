@@ -1,0 +1,84 @@
+.extras-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.extra-card {
+  padding: 24px;
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  position: relative;
+  overflow: hidden;
+}
+
+.extra-card::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--c, var(--accent)), transparent);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.extra-card:hover::before {
+  opacity: 1;
+}
+
+.extra-icon-wrap {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.extra-icon {
+  font-size: 2rem;
+  display: block;
+  line-height: 1;
+  position: relative;
+  z-index: 1;
+}
+
+.extra-icon-glow {
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--c, var(--accent)) 20%, transparent) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.extra-title {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--white);
+  margin-bottom: 2px;
+}
+
+.extra-org {
+  font-size: 0.8rem;
+  color: var(--c, var(--accent));
+  font-family: var(--mono);
+  margin-bottom: 6px;
+  opacity: 0.9;
+}
+
+.extra-detail {
+  font-size: 0.8rem;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+@media (max-width: 900px) {
+  .extras-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 540px) {
+  .extras-grid {
+    grid-template-columns: 1fr;
+  }
+}
